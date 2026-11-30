@@ -1,4 +1,5 @@
 #include "pitches.h"
+// pins im using
 int ledpin1 = 2;
 int ledpin2 = 3;
 int ledpin3 = 4;
@@ -8,21 +9,27 @@ int button2 = 11;
 int button3 = 12;
 int button4 = 13;
 int buzzerPin = 8;
+// variables i need for the project
 char ledarr[11];
 int melody[] = {NOTE_C5, NOTE_D5, NOTE_E5};
 int duration = 200;  // 500 miliseconds
 int game = 0;
+// setup fuction
 void setup() {
+  // setup serial monitor and the led array
   Serial.begin(9600);
   ledarr[10] = 0;
+  // set pin mode for leds to output
   pinMode(ledpin1, OUTPUT);
   pinMode(ledpin2, OUTPUT);
   pinMode(ledpin3, OUTPUT);
   pinMode(ledpin4, OUTPUT);
+  // set pin mode for buttons to input pullup
   pinMode(button1, INPUT_PULLUP);
   pinMode(button2, INPUT_PULLUP);
   pinMode(button3, INPUT_PULLUP);
   pinMode(button4, INPUT_PULLUP);
+  //set up random number gen
   randomSeed(analogRead(A0));
 
   if (game == 0){

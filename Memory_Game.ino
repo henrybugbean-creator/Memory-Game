@@ -10,7 +10,7 @@ int button3 = 12;
 int button4 = 13;
 int buzzerPin = 8;
 // variables i need for the project
-char ledarr[11];
+char ledarr[11];//to track the order of the leds blinking
 int melody[] = {NOTE_C5, NOTE_D5, NOTE_E5};
 int duration = 200;  // 500 miliseconds
 int game = 0;
@@ -31,7 +31,7 @@ void setup() {
   pinMode(button4, INPUT_PULLUP);
   //set up random number gen
   randomSeed(analogRead(A0));
-
+  //leds blink in random order and its logged in ledarr
   if (game == 0){
   for (int i = 0; i < 10; i++)
   {
@@ -72,10 +72,14 @@ void setup() {
   }
  }
 }
-
+//for looping through ledarr
 int j = 0;
+//loop function
 void loop() {
+// runs if game is happening
 if (game == 0){
+  // plays ding when right corresponding button is pressed
+  // and plays buzzer sound when wrong
   if (digitalRead(button1) == LOW && ledarr[j] == 1) 
   {
     j++;
@@ -143,6 +147,7 @@ if (game == 0){
   delay(200);
   game = 1;
   }
+  // sound set up
   if (ledarr[j] == 0){
     int melodySize = sizeof(melody) / sizeof(melody[0]);
   
